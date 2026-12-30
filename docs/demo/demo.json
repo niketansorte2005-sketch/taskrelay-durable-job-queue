@@ -1,0 +1,19 @@
+{
+  "crash_recovery_attempts": 2,
+  "duplicate_suppressed": true,
+  "queue": {
+    "dead": 0,
+    "expired": 0,
+    "queued": 0,
+    "ready": 0,
+    "running": 0,
+    "succeeded": 3,
+    "total": 3
+  },
+  "retry_attempts": 2,
+  "text_result": {
+    "characters": 34,
+    "lines": 1,
+    "words": 4
+  }
+}

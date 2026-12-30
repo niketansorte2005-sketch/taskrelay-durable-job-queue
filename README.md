@@ -1,5 +1,9 @@
 # TaskRelay — Durable Job Queue
 
+[![Tests](https://github.com/niketansorte2005-sketch/taskrelay-durable-job-queue/actions/workflows/ci.yml/badge.svg)](https://github.com/niketansorte2005-sketch/taskrelay-durable-job-queue/actions/workflows/ci.yml)
+
+[Verified GitHub Actions run](https://github.com/niketansorte2005-sketch/taskrelay-durable-job-queue/actions/runs/52763948552) · Workflow runs the repository's documented tests and demo.
+
 **A lightweight, local job-processing system with SQLite durability, retry scheduling, crash recovery and lease fencing.**
 
 TaskRelay demonstrates the mechanics behind background processing systems without requiring a broker, web service or external dependencies. It runs on Python's standard library and can be inspected entirely from a terminal.
@@ -89,6 +93,14 @@ python -m taskrelay --db demo.sqlite3 work --watch --worker-id worker-b --poll 0
 ```
 
 Add jobs from a third terminal. Stop watch workers with Ctrl+C. The ordinary `work` command drains only currently ready jobs; delayed retries require another invocation or a watching worker. Every process leaves its claimed job recoverable if interrupted.
+
+## Recorded demo results
+
+![Three successful jobs, duplicate suppression and retry/recovery outcomes](docs/demo/demo-summary.png)
+
+*Summary visualization generated from the original demo's actual JSON output. Both the temporary failure and simulated worker crash recovered on attempt two; the queue completed three jobs and suppressed a duplicate.*
+
+[Download the recorded JSON result](docs/demo/demo.json). Reproduce using `python -m examples.demo`. Crash recovery is simulated with an injected clock; this is not a physical power-loss or multi-host benchmark.
 
 ## Architecture
 
