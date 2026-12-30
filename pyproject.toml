@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskrelay-durable-job-queue"
+version = "1.0.0"
+description = "Local, durable SQLite job processing with lease fencing and audit events"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+taskrelay = "taskrelay.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["taskrelay*"]
